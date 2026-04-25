@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Views.OnboardingWelcomePopup"
+             BackgroundColor="Transparent">
+
+    <!-- Full-screen dimmed backdrop -->
+    <Grid BackgroundColor="Transparent">
+        <BoxView BackgroundColor="Transparent" Color="Black" Opacity="0.5" />
+
+        <!-- Centered popup card -->
+        <Border BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                WidthRequest="300"
+                Padding="28,32">
+            <Border.Shadow>
+                <Shadow Brush="#40000000" Opacity="0.5" Radius="24" Offset="0,8" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+
+                <!-- Paw icon -->
+                <Label Text="🐾"
+                       FontSize="52"
+                       HorizontalOptions="Center" />
+
+                <!-- Title -->
+                <Label Text="Welcome to PawApp!"
+                       FontSize="22"
+                       FontAttributes="Bold"
+                       TextColor="#1A1A1A"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+
+                <!-- Subtitle -->
+                <Label Text="Let us give you a quick tour of the main features so you can get started right away."
+                       FontSize="13"
+                       TextColor="#6B7280"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap" />
+
+                <!-- Start button -->
+                <Button x:Name="ShowMeAroundButton"
+                        Text="Show me around  →"
+                        Clicked="OnShowMeAroundClicked"
+                        BackgroundColor="#FF6B00"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        CornerRadius="14"
+                        HeightRequest="48"
+                        HorizontalOptions="Fill"
+                        Margin="0,8,0,0" />
+
+                <!-- Skip link -->
+                <Label x:Name="SkipLabel"
+                       Text="Skip for now"
+                       FontSize="13"
+                       TextColor="#9CA3AF"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       TextDecorations="Underline">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnSkipTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentView>

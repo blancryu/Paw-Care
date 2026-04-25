@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.ProfilePage"
+             Title="Profile"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource White}">
+
+    <!-- Root Grid allows ChangePasswordPopup overlay to stack on top -->
+    <Grid>
+        <ScrollView>
+            <Grid RowDefinitions="Auto,*">
+
+                <!-- ═══ VIEW MODE PANEL ═══ -->
+                <VerticalStackLayout x:Name="ViewModePanel" Grid.Row="0" Spacing="0">
+
+                    <!-- ─── Top Bar ─── -->
+                    <Grid Padding="20,52,20,16" BackgroundColor="{StaticResource White}">
+                        <Label Text="My Profile"
+                               FontSize="20" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               HorizontalOptions="Center" />
+                    </Grid>
+
+                    <!-- ─── Avatar + Name Block ─── -->
+                    <VerticalStackLayout Spacing="8"
+                                        HorizontalOptions="Center"
+                                        Padding="20,8,20,24">
+
+                        <!-- Circular Avatar -->
+                        <Border BackgroundColor="{StaticResource Secondary}"
+                                StrokeThickness="3"
+                                Stroke="{StaticResource Primary}"
+                                StrokeShape="RoundRectangle 56"
+                                WidthRequest="108" HeightRequest="108"
+                                HorizontalOptions="Center">
+                            <Label Text="🐾" FontSize="52"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <!-- Name -->
+                        <Label x:Name="HeaderNameLabel"
+                               Text="Loading..."
+                               FontSize="22" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               HorizontalOptions="Center"
+                               Margin="0,6,0,0"/>
+
+                        <!-- Email (username style) -->
+                        <Label x:Name="HeaderEmailLabel"
+                               Text=""
+                               FontSize="13"
+                               TextColor="{StaticResource Gray400}"
+                               HorizontalOptions="Center"/>
+
+                        <!-- Role badge -->
+                        <Border x:Name="RoleBadgeBorder"
+                                BackgroundColor="{StaticResource Secondary}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="14,5"
+                                HorizontalOptions="Center"
+                                Margin="0,2,0,0">
+                            <Label x:Name="HeaderRoleLabel"
+                                   Text="User"
+                                   FontSize="11" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}" />
+                        </Border>
+
+                        <!-- Edit Profile Button -->
+                        <Button Text="Edit Profile"
+                                Clicked="OnEditClicked"
+                                BackgroundColor="{StaticResource Gray900}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="15"
+                                CornerRadius="24"
+                                HeightRequest="48"
+                                WidthRequest="200"
+                                HorizontalOptions="Center"
+                                Margin="0,14,0,0"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- ─── Divider ─── -->
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray100}" Margin="0,0,0,0"/>
+
+                    <!-- ─── Menu List ─── -->
+                    <VerticalStackLayout Padding="0" Spacing="0" BackgroundColor="{StaticResource White}">
+
+                        <!-- Change Password -->
+                        <Grid Padding="24,0" HeightRequest="60"
+                              ColumnDefinitions="Auto,*,Auto"
+                              BackgroundColor="{StaticResource White}">
+                            <Label Grid.Column="0" Text="🔑" FontSize="20" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="Change Password"
+                                   FontSize="15" TextColor="{StaticResource Gray800}"
+                                   VerticalOptions="Center" Margin="16,0,0,0"/>
+                            <Label Grid.Column="2" Text="›" FontSize="26"
+                                   TextColor="{StaticResource Gray400}" VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnChangePasswordTapped"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray100}" Margin="24,0"/>
+
+                        <!-- About App -->
+                        <Grid Padding="24,0" HeightRequest="60"
+                              ColumnDefinitions="Auto,*,Auto"
+                              BackgroundColor="{StaticResource White}">
+                            <Label Grid.Column="0" Text="📱" FontSize="20" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="About App"
+                                   FontSize="15" TextColor="{StaticResource Gray800}"
+                                   VerticalOptions="Center" Margin="16,0,0,0"/>
+                            <Label Grid.Column="2" Text="›" FontSize="26"
+                                   TextColor="{StaticResource Gray400}" VerticalOptions="Center"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAboutAppTapped"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray100}" Margin="24,0"/>
+
+                        <!-- Sign Out -->
+                        <Grid Padding="24,0" HeightRequest="60"
+                              ColumnDefinitions="Auto,*"
+                              BackgroundColor="{StaticResource White}">
+                            <Label Grid.Column="0" Text="🚪" FontSize="20" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="Sign Out"
+                                   FontSize="15" TextColor="#EF4444"
+                                   FontAttributes="Bold"
+                                   VerticalOptions="Center" Margin="16,0,0,0"/>
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnLogoutTapped"/>
+                            </Grid.GestureRecognizers>
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource Gray100}" Margin="24,0"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+                <!-- ═══ EDIT MODE PANEL ═══ -->
+                <VerticalStackLayout x:Name="EditModePanel"
+                                     Grid.Row="0"
+                                     IsVisible="False"
+                                     Spacing="0"
+                                     BackgroundColor="{StaticResource White}">
+
+                    <!-- ─── Edit Top Bar ─── -->
+                    <Grid Padding="16,52,20,16" BackgroundColor="{StaticResource White}"
+                          ColumnDefinitions="Auto,*,Auto">
+                        <!-- Cancel / Back -->
+                        <Border Grid.Column="0"
+                                BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 20"
+                                WidthRequest="40" HeightRequest="40"
+                                VerticalOptions="Center">
+                            <Label Text="‹" FontSize="26" TextColor="{StaticResource Gray700}"
+                                   HorizontalOptions="Center" VerticalOptions="Center"
+                                   Margin="0,-2,0,0"/>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCancelTapped"/>
+                            </Border.GestureRecognizers>
+                        </Border>
+
+                        <Label Grid.Column="1" Text="Edit Profile"
+                               FontSize="20" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Grid>
+
+                    <!-- ─── Avatar + Name (read-only) in Edit mode ─── -->
+                    <VerticalStackLayout Spacing="6"
+                                        HorizontalOptions="Center"
+                                        Padding="20,4,20,24">
+                        <Border BackgroundColor="{StaticResource Secondary}"
+                                StrokeThickness="3"
+                                Stroke="{StaticResource Primary}"
+                                StrokeShape="RoundRectangle 56"
+                                WidthRequest="96" HeightRequest="96"
+                                HorizontalOptions="Center">
+                            <Label Text="🐾" FontSize="46"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                        <Label x:Name="EditNameLabel"
+                               Text="—"
+                               FontSize="18" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               HorizontalOptions="Center"
+                               Margin="0,4,0,0"/>
+                        <Label x:Name="EditEmailLabel"
+                               Text=""
+                               FontSize="12"
+                               TextColor="{StaticResource Gray400}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <!-- ─── Form Fields ─── -->
+                    <VerticalStackLayout Padding="20,4,20,0" Spacing="14">
+
+                        <!-- Full Name -->
+                        <Border BackgroundColor="{StaticResource White}"
+                                StrokeThickness="1.5" Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="16,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Full Name *" FontSize="11"
+                                       TextColor="{StaticResource Gray500}" FontAttributes="Bold"/>
+                                <Entry x:Name="FullNameEntry"
+                                       Placeholder="Enter full name"
+                                       TextColor="{StaticResource Gray900}"
+                                       PlaceholderColor="{StaticResource Gray300}"
+                                       FontSize="15" HeightRequest="38"
+                                       BackgroundColor="Transparent"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Phone Number -->
+                        <Border BackgroundColor="{StaticResource White}"
+                                StrokeThickness="1.5" Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="16,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Phone Number *" FontSize="11"
+                                       TextColor="{StaticResource Gray500}" FontAttributes="Bold"/>
+                                <Entry x:Name="PhoneEntry"
+                                       Placeholder="e.g. +63 912 345 6789"
+                                       TextColor="{StaticResource Gray900}"
+                                       PlaceholderColor="{StaticResource Gray300}"
+                                       Keyboard="Telephone"
+                                       FontSize="15" HeightRequest="38"
+                                       BackgroundColor="Transparent"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Address -->
+                        <Border BackgroundColor="{StaticResource White}"
+                                StrokeThickness="1.5" Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="16,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Address *" FontSize="11"
+                                       TextColor="{StaticResource Gray500}" FontAttributes="Bold"/>
+                                <Entry x:Name="AddressEntry"
+                                       Placeholder="Enter your address"
+                                       TextColor="{StaticResource Gray900}"
+                                       PlaceholderColor="{StaticResource Gray300}"
+                                       FontSize="15" HeightRequest="38"
+                                       BackgroundColor="Transparent"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Emergency Contact Name -->
+                        <Border BackgroundColor="{StaticResource White}"
+                                StrokeThickness="1.5" Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="16,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Emergency Contact *" FontSize="11"
+                                       TextColor="{StaticResource Gray500}" FontAttributes="Bold"/>
+                                <Entry x:Name="EmergencyNameEntry"
+                                       Placeholder="Contact person's name"
+                                       TextColor="{StaticResource Gray900}"
+                                       PlaceholderColor="{StaticResource Gray300}"
+                                       FontSize="15" HeightRequest="38"
+                                       BackgroundColor="Transparent"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Emergency Contact Number -->
+                        <Border BackgroundColor="{StaticResource White}"
+                                StrokeThickness="1.5" Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="16,8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="Emergency Number *" FontSize="11"
+                                       TextColor="{StaticResource Gray500}" FontAttributes="Bold"/>
+                                <Entry x:Name="EmergencyNumberEntry"
+                                       Placeholder="e.g. +63 912 345 6789"
+                                       TextColor="{StaticResource Gray900}"
+                                       PlaceholderColor="{StaticResource Gray300}"
+                                       Keyboard="Telephone"
+                                       FontSize="15" HeightRequest="38"
+                                       BackgroundColor="Transparent"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Save Button -->
+                        <Button x:Name="SaveButton"
+                                Text="Save"
+                                Clicked="OnSaveClicked"
+                                BackgroundColor="{StaticResource Gray900}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                CornerRadius="16"
+                                HeightRequest="54"
+                                HorizontalOptions="Fill"
+                                Margin="0,8,0,40"/>
+
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+
+            </Grid>
+        </ScrollView>
+
+        <!-- ChangePasswordPopup overlay is injected here at runtime -->
+    </Grid>
+
+</ContentPage>

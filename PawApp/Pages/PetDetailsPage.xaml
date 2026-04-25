@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.PetDetailsPage"
+             Title="Pet Profile"
+             BackgroundColor="{StaticResource Surface}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Hero Header -->
+            <Grid HeightRequest="200">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource Accent}" Offset="0.0"/>
+                        <GradientStop Color="{StaticResource Primary}" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+                <Ellipse WidthRequest="180" HeightRequest="180"
+                         HorizontalOptions="End" VerticalOptions="Center"
+                         Margin="0,0,-50,0" Opacity="0.15" Fill="White"/>
+                <Ellipse WidthRequest="100" HeightRequest="100"
+                         HorizontalOptions="Start" VerticalOptions="End"
+                         Margin="-20,0,0,-30" Opacity="0.1" Fill="White"/>
+
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                     Spacing="10" Padding="24">
+                    <!-- Big Avatar -->
+                    <Border BackgroundColor="#33FFFFFF"
+                            StrokeThickness="3"
+                            Stroke="White"
+                            StrokeShape="RoundRectangle 40"
+                            WidthRequest="80" HeightRequest="80"
+                            HorizontalOptions="Center">
+                        <Label Text="🐾" FontSize="44" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label x:Name="PetNameLabel"
+                           FontSize="26"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                    <Label x:Name="PetTypeLabel"
+                           FontSize="14"
+                           TextColor="#DDFFFFFF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Details Card -->
+            <Border BackgroundColor="{StaticResource White}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 24,24,0,0"
+                    Margin="0,-24,0,0"
+                    Padding="24,28,24,32">
+                <VerticalStackLayout Spacing="20">
+
+                    <!-- Section Title -->
+                    <Label Text="Pet Information"
+                           FontSize="18" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"/>
+
+                    <!-- Details Grid -->
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="16" ColumnSpacing="16">
+
+                        <!-- Breed -->
+                        <Border Grid.Row="0" Grid.Column="0"
+                                BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="14,12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Breed"
+                                       FontSize="11"
+                                       TextColor="{StaticResource Gray400}"/>
+                                <Label x:Name="BreedLabel"
+                                       FontSize="15" FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray800}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Age -->
+                        <Border Grid.Row="0" Grid.Column="1"
+                                BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="14,12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Age"
+                                       FontSize="11"
+                                       TextColor="{StaticResource Gray400}"/>
+                                <Label x:Name="AgeLabel"
+                                       FontSize="15" FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray800}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Sex -->
+                        <Border Grid.Row="1" Grid.Column="0"
+                                BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="14,12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Sex"
+                                       FontSize="11"
+                                       TextColor="{StaticResource Gray400}"/>
+                                <Label x:Name="SexLabel"
+                                       FontSize="15" FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray800}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Size -->
+                        <Border Grid.Row="1" Grid.Column="1"
+                                BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="14,12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="Size"
+                                       FontSize="11"
+                                       TextColor="{StaticResource Gray400}"/>
+                                <Label x:Name="SizeLabel"
+                                       FontSize="15" FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray800}"/>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Vaccination Status (full width) -->
+                        <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                BackgroundColor="{StaticResource Gray100}"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 12" Padding="14,12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="Vaccination Status"
+                                           FontSize="11"
+                                           TextColor="{StaticResource Gray400}"/>
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label x:Name="VaccinationIcon" FontSize="15"/>
+                                        <Label x:Name="VaccinationLabel"
+                                               FontSize="15" FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray800}"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+
+                    </Grid>
+
+                    <!-- Notes Section (conditional) -->
+                    <VerticalStackLayout x:Name="NotesSection" IsVisible="False" Spacing="8">
+                        <Label Text="Special Care Notes"
+                               FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"/>
+                        <Border BackgroundColor="{StaticResource Secondary}"
+                                StrokeThickness="1.5"
+                                Stroke="{StaticResource Primary}"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="14,12">
+                            <HorizontalStackLayout Spacing="10">
+                                <Label Text="📝" FontSize="18" VerticalOptions="Start"/>
+                                <Label x:Name="NotesLabel"
+                                       FontSize="14"
+                                       TextColor="{StaticResource Gray600}"/>
+                            </HorizontalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

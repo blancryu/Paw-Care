@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.RegisterPage"
+             Title="Register"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Surface}">
+
+    <ScrollView>
+        <Grid RowDefinitions="220,*" MinimumHeightRequest="650">
+
+            <!-- Hero Section -->
+            <Grid Grid.Row="0">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource Accent}" Offset="0.0"/>
+                        <GradientStop Color="{StaticResource Primary}" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <Ellipse WidthRequest="180" HeightRequest="180"
+                         HorizontalOptions="End" VerticalOptions="Start"
+                         Margin="0,-50,-50,0" Opacity="0.15" Fill="White"/>
+                <Ellipse WidthRequest="120" HeightRequest="120"
+                         HorizontalOptions="Start" VerticalOptions="End"
+                         Margin="-30,0,0,-30" Opacity="0.12" Fill="White"/>
+
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                     Spacing="8" Padding="24">
+                    <Border BackgroundColor="#33FFFFFF"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            WidthRequest="64" HeightRequest="64"
+                            HorizontalOptions="Center">
+                        <Label Text="🐶" FontSize="32" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Create Account"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Join the Paws&amp;Care family!"
+                           FontSize="14"
+                           TextColor="#DDFFFFFF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Form Card -->
+            <Grid Grid.Row="1" Padding="24,0,24,24">
+                <Border BackgroundColor="{StaticResource White}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28,28,0,0"
+                        Margin="0,-28,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="#40000000" Opacity="0.3" Radius="20" Offset="0,-4"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="16" Padding="24,32,24,32">
+
+                        <Label Text="Your Details"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"/>
+
+                        <!-- Full Name -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Full Name"
+                                   FontSize="13" FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray600}"/>
+                            <Border StrokeThickness="1.5"
+                                    Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 14"
+                                    BackgroundColor="{StaticResource White}"
+                                    Padding="16,0">
+                                <Entry x:Name="FullNameEntry"
+                                       Placeholder="Juan dela Cruz"
+                                       PlaceholderColor="{StaticResource Gray400}"
+                                       HeightRequest="50"
+                                       TextColor="{StaticResource Gray900}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Email -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Email Address"
+                                   FontSize="13" FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray600}"/>
+                            <Border StrokeThickness="1.5"
+                                    Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 14"
+                                    BackgroundColor="{StaticResource White}"
+                                    Padding="16,0">
+                                <Entry x:Name="EmailEntry"
+                                       Placeholder="you@example.com"
+                                       PlaceholderColor="{StaticResource Gray400}"
+                                       Keyboard="Email"
+                                       HeightRequest="50"
+                                       TextColor="{StaticResource Gray900}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Password"
+                                   FontSize="13" FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray600}"/>
+                            <Border StrokeThickness="1.5"
+                                    Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 14"
+                                    BackgroundColor="{StaticResource White}"
+                                    Padding="16,0">
+                                <Entry x:Name="PasswordEntry"
+                                       Placeholder="At least 6 characters"
+                                       PlaceholderColor="{StaticResource Gray400}"
+                                       IsPassword="True"
+                                       HeightRequest="50"
+                                       TextColor="{StaticResource Gray900}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Confirm Password -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Confirm Password"
+                                   FontSize="13" FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray600}"/>
+                            <Border StrokeThickness="1.5"
+                                    Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 14"
+                                    BackgroundColor="{StaticResource White}"
+                                    Padding="16,0">
+                                <Entry x:Name="ConfirmPasswordEntry"
+                                       Placeholder="Re-enter your password"
+                                       PlaceholderColor="{StaticResource Gray400}"
+                                       IsPassword="True"
+                                       HeightRequest="50"
+                                       TextColor="{StaticResource Gray900}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- OTP Section -->
+                        <VerticalStackLayout Spacing="6" x:Name="OtpSection">
+                            <Label Text="Email Verification"
+                                   FontSize="13" FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray600}"/>
+                            
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Border Grid.Column="0" 
+                                        StrokeThickness="1.5"
+                                        Stroke="{StaticResource Gray200}"
+                                        StrokeShape="RoundRectangle 14"
+                                        BackgroundColor="{StaticResource White}"
+                                        Padding="16,0">
+                                    <Entry x:Name="OtpEntry"
+                                           Placeholder="Enter 6-digit code"
+                                           PlaceholderColor="{StaticResource Gray400}"
+                                           Keyboard="Numeric"
+                                           MaxLength="6"
+                                           HeightRequest="50"
+                                           TextColor="{StaticResource Gray900}"
+                                           BackgroundColor="Transparent"
+                                           IsEnabled="False"/>
+                                </Border>
+                                <Button Grid.Column="1"
+                                        x:Name="SendOtpButton"
+                                        Text="Send OTP"
+                                        Clicked="OnSendOtpClicked"
+                                        HeightRequest="50"
+                                        WidthRequest="100"
+                                        CornerRadius="14"
+                                        FontSize="13"
+                                        FontAttributes="Bold"
+                                        TextColor="White"
+                                        BackgroundColor="{StaticResource Primary}"
+                                        Margin="8,0,0,0"/>
+                            </Grid>
+                            
+                            <Label x:Name="OtpStatusLabel"
+                                   Text=""
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}"
+                                   IsVisible="False"/>
+                            
+                            <HorizontalStackLayout Spacing="8" IsVisible="False" x:Name="ResendSection">
+                                <Label Text="Didn't receive it?"
+                                       FontSize="12"
+                                       TextColor="{StaticResource Gray500}"/>
+                                <Button Text="Resend"
+                                        x:Name="ResendOtpButton"
+                                        Clicked="OnResendOtpClicked"
+                                        BackgroundColor="Transparent"
+                                        TextColor="{StaticResource Primary}"
+                                        FontAttributes="Bold"
+                                        FontSize="12"
+                                        Padding="0"
+                                        HeightRequest="24"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!-- Register Button -->
+                        <Button Text="Create Account"
+                                x:Name="RegisterButton"
+                                Clicked="OnRegisterClicked"
+                                HeightRequest="54"
+                                CornerRadius="14"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                BackgroundColor="{StaticResource Primary}"
+                                Margin="0,8,0,0"
+                                IsEnabled="False"/>
+
+                        <!-- Back to Login -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="Already have an account?"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray500}"
+                                   VerticalOptions="Center"/>
+                            <Button Text="Sign In"
+                                    Clicked="OnBackToLoginClicked"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{StaticResource Primary}"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Padding="4,0"
+                                    HeightRequest="36"/>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

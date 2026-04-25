@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.SplashPage"
+             Title=""
+             Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False">
+
+    <!-- Full-screen orange gradient matching the app's header style -->
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF9A3C" Offset="0.0"/>
+            <GradientStop Color="#FF7A00" Offset="1.0"/>
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- Decorative background circles (same motif as header banners) -->
+    <Grid>
+        <Ellipse WidthRequest="300" HeightRequest="300"
+                 HorizontalOptions="End" VerticalOptions="Start"
+                 Margin="0,-80,-80,0" Opacity="0.12" Fill="White"/>
+        <Ellipse WidthRequest="200" HeightRequest="200"
+                 HorizontalOptions="Start" VerticalOptions="End"
+                 Margin="-60,0,0,-60" Opacity="0.10" Fill="White"/>
+
+        <!-- Centered content -->
+        <VerticalStackLayout VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="28">
+
+            <!-- Paw icon in a white rounded card -->
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 36"
+                    WidthRequest="120" HeightRequest="120"
+                    HorizontalOptions="Center">
+                <Border.Shadow>
+                    <Shadow Brush="Black" Opacity="0.15" Radius="20" Offset="0,8"/>
+                </Border.Shadow>
+                <Label Text="🐾"
+                       FontSize="58"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <!-- App name + tagline -->
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Label Text="Paws&amp;Care"
+                       FontSize="40"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+                <Label Text="Your pet's home away from home"
+                       FontSize="15"
+                       TextColor="#DDFFFFFF"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Loading indicator -->
+            <ActivityIndicator IsRunning="True"
+                               Color="White"
+                               WidthRequest="28"
+                               HeightRequest="28"
+                               HorizontalOptions="Center"
+                               Margin="0,8,0,0"/>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PawApp.Shared.Models;assembly=PawApp.Shared"
+             x:Class="PawApp.Pages.PendingRequestsPage"
+             Title="Pending Requests"
+             BackgroundColor="{StaticResource Surface}">
+
+    <Grid RowDefinitions="130,*">
+
+        <!-- Page Header -->
+        <Grid Grid.Row="0">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF9A3C" Offset="0.0"/>
+                    <GradientStop Color="#FF7A00" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Ellipse WidthRequest="130" HeightRequest="130"
+                     HorizontalOptions="End" VerticalOptions="Center"
+                     Margin="0,0,-35,0" Opacity="0.15" Fill="White"/>
+            <VerticalStackLayout VerticalOptions="Center" Padding="24,0" Spacing="4">
+                <Label Text="🔔 Pending Requests"
+                       FontSize="26" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="Review and approve or reject requests"
+                       FontSize="13" TextColor="#DDFFFFFF"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Requests List -->
+        <Border Grid.Row="1"
+                BackgroundColor="{StaticResource Surface}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24,24,0,0"
+                Margin="0,-20,0,0">
+
+            <CollectionView x:Name="RequestsCollection" Margin="0,8,0,0">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                         Spacing="12" Padding="40">
+                        <Border BackgroundColor="#E8F5E9"
+                                StrokeThickness="0" StrokeShape="RoundRectangle 40"
+                                WidthRequest="80" HeightRequest="80"
+                                HorizontalOptions="Center">
+                            <Label Text="🎉" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Border>
+                        <Label Text="All caught up!"
+                               FontSize="18" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray700}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="No pending requests at this time"
+                               FontSize="13"
+                               TextColor="{StaticResource Gray400}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Booking">
+                        <Border BackgroundColor="{StaticResource White}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="18"
+                                Margin="20,6,20,6">
+                            <Border.Shadow>
+                                <Shadow Brush="{AppThemeBinding Light=#10FF7A00, Dark=#30000000}" Opacity="0.5" Radius="8" Offset="0,3"/>
+                            </Border.Shadow>
+
+                            <VerticalStackLayout Spacing="12">
+
+                                <!-- Request Type Badge -->
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border BackgroundColor="{Binding RequestType, Converter={StaticResource RequestTypeColorConverter}}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 8"
+                                            Padding="10,4">
+                                        <Label Text="{Binding RequestType, Converter={StaticResource RequestTypeTextConverter}}"
+                                               FontSize="11" FontAttributes="Bold"
+                                               TextColor="White"/>
+                                    </Border>
+                                </HorizontalStackLayout>
+
+                                <!-- Pet Name + Cost -->
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding PetName}"
+                                           FontSize="20" FontAttributes="Bold"
+                                           TextColor="{StaticResource Gray900}"
+                                           VerticalOptions="Center"/>
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TotalCost, StringFormat='₱{0:N2}'}"
+                                           FontSize="18" FontAttributes="Bold"
+                                           TextColor="{StaticResource Primary}"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+
+                                <!-- Date + Duration -->
+                                <Grid ColumnDefinitions="*,*">
+                                    <HorizontalStackLayout Spacing="6">
+                                        <Label Text="📅" FontSize="13" VerticalOptions="Center"/>
+                                        <Label Text="{Binding StartDate, StringFormat='{0:MMM dd, yyyy}'}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray500}"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                    <HorizontalStackLayout Grid.Column="1" Spacing="6">
+                                        <Label Text="⏱" FontSize="13" VerticalOptions="Center"/>
+                                        <Label Text="{Binding Hours, StringFormat='{0} hours'}"
+                                               FontSize="13"
+                                               TextColor="{StaticResource Gray500}"
+                                               VerticalOptions="Center"/>
+                                    </HorizontalStackLayout>
+                                </Grid>
+
+                                <!-- Extension Detail Panel -->
+                                <Border BackgroundColor="{StaticResource Secondary}"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 8"
+                                        Padding="10,8"
+                                        IsVisible="{Binding RequestType, Converter={StaticResource IsExtensionConverter}}">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="{Binding Hours, StringFormat='⏳ Requesting +{0} additional hour(s)'}"
+                                               FontSize="12" FontAttributes="Bold"
+                                               TextColor="{StaticResource Gray700}"/>
+                                        <Label Text="{Binding Reason, StringFormat='📝 Reason: {0}'}"
+                                               FontSize="11"
+                                               TextColor="{StaticResource Gray500}"
+                                               IsVisible="{Binding Reason, Converter={StaticResource IsNotNullOrEmptyConverter}}"
+                                               LineBreakMode="WordWrap"/>
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <!-- Divider -->
+                                <BoxView HeightRequest="1" Opacity="0.4"
+                                         Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"/>
+
+                                <!-- Action Buttons -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                    <Button Grid.Column="0"
+                                            Text="✓  Approve"
+                                            BindingContext="{Binding .}"
+                                            Clicked="OnApproveClicked"
+                                            TextColor="White"
+                                            HeightRequest="44"
+                                            CornerRadius="12"
+                                            FontAttributes="Bold">
+                                        <Button.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="{StaticResource Accent}" Offset="0.0"/>
+                                <GradientStop Color="{StaticResource Primary}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                                        </Button.Background>
+                                    </Button>
+                                    <Button Grid.Column="1"
+                                            Text="✕  Reject"
+                                            BindingContext="{Binding .}"
+                                            Clicked="OnRejectClicked"
+                                            BackgroundColor="Transparent"
+                                            TextColor="{StaticResource AccentRed}"
+                                            BorderColor="{StaticResource AccentRed}"
+                                            BorderWidth="1.5"
+                                            HeightRequest="44"
+                                            CornerRadius="12"
+                                            FontAttributes="Bold"/>
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

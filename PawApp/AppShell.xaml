@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="PawApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:PawApp.Pages"
+    Title="PawApp"
+    Shell.FlyoutBehavior="Disabled">
+
+    <!-- Splash Screen (Isolated to prevent header rendering) -->
+    <TabBar Route="splash">
+        <Tab>
+            <ShellContent Route="SplashPage" 
+                          Shell.NavBarIsVisible="False" 
+                          Shell.TabBarIsVisible="False"
+                          ContentTemplate="{DataTemplate pages:SplashPage}" />
+        </Tab>
+    </TabBar>
+
+    <!-- Opening / Landing Page (Isolated) -->
+    <TabBar Route="start">
+        <Tab>
+            <ShellContent Route="OpeningPage" 
+                          Shell.NavBarIsVisible="False" 
+                          Shell.TabBarIsVisible="False"
+                          ContentTemplate="{DataTemplate pages:OpeningPage}" />
+        </Tab>
+    </TabBar>
+
+    <!-- Auth Route (No Tabs) -->
+    <TabBar Route="auth">
+        <Tab>
+            <ShellContent Route="LoginPage" ContentTemplate="{DataTemplate pages:LoginPage}" />
+        </Tab>
+    </TabBar>
+
+    <!-- Customer Bottom Tabs -->
+    <TabBar Route="main" Title="Customer"
+            Shell.TabBarBackgroundColor="{StaticResource White}"
+            Shell.TabBarTitleColor="{StaticResource Primary}"
+            Shell.TabBarUnselectedColor="{StaticResource Gray400}">
+        <Tab Title="Home">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="🏠" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="DashboardPage" ContentTemplate="{DataTemplate pages:DashboardPage}" />
+        </Tab>
+        <Tab Title="Pets">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="🐾" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="MyPetsPage" ContentTemplate="{DataTemplate pages:MyPetsPage}" />
+        </Tab>
+        <Tab Title="Bookings">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="📄" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="BookingStatusPage" ContentTemplate="{DataTemplate pages:BookingStatusPage}" />
+        </Tab>
+        <Tab Title="Profile">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="👤" Color="{StaticResource Primary}" /></Tab.Icon>
+            <!-- We will map this to a shared ProfilePage, but Shell routing requires unique routes per shell content if they are root -->
+            <ShellContent Route="CustomerProfilePage" ContentTemplate="{DataTemplate pages:ProfilePage}" />
+        </Tab>
+    </TabBar>
+
+    <!-- Admin Bottom Tabs -->
+    <TabBar Route="admin" Title="Admin"
+            Shell.TabBarBackgroundColor="{StaticResource White}"
+            Shell.TabBarTitleColor="{StaticResource Primary}"
+            Shell.TabBarUnselectedColor="{StaticResource Gray400}">
+        <Tab Title="Dashboard">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="📊" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="AdminDashboardPage" ContentTemplate="{DataTemplate pages:AdminDashboardPage}" />
+        </Tab>
+        <Tab Title="Pending">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="🔔" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="PendingRequestsPage" ContentTemplate="{DataTemplate pages:PendingRequestsPage}" />
+        </Tab>
+        <Tab Title="Ongoing">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="⏱️" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="OngoingStaysPage" ContentTemplate="{DataTemplate pages:OngoingStaysPage}" />
+        </Tab>
+        <Tab Title="In Store">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="🐾" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="PetsInStorePage" ContentTemplate="{DataTemplate pages:PetsInStorePage}" />
+        </Tab>
+        <Tab Title="Profile">
+            <Tab.Icon><FontImageSource FontFamily="OpenSansRegular" Glyph="👤" Color="{StaticResource Primary}" /></Tab.Icon>
+            <ShellContent Route="AdminProfilePage" ContentTemplate="{DataTemplate pages:ProfilePage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

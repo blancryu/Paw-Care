@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Views.OnboardingOverlay"
+             BackgroundColor="Transparent"
+             ZIndex="999">
+
+    <!--
+        This overlay sits on top of the DashboardPage content inside an AbsoluteLayout.
+        Layout is controlled entirely from code-behind so the XAML only declares
+        named child elements that the code-behind wires up at runtime.
+    -->
+    <AbsoluteLayout x:Name="RootLayout" BackgroundColor="Transparent">
+
+        <!-- 1. Full-screen dim layers stitched together to create a transparent hole! -->
+        <!-- Top dim layer -->
+        <BoxView x:Name="DimTop" BackgroundColor="Transparent" Color="Black" Opacity="0.5" InputTransparent="True" AbsoluteLayout.LayoutBounds="0,0,0,0" />
+        <!-- Bottom dim layer -->
+        <BoxView x:Name="DimBottom" BackgroundColor="Transparent" Color="Black" Opacity="0.5" InputTransparent="True" AbsoluteLayout.LayoutBounds="0,0,0,0" />
+        <!-- Left dim layer -->
+        <BoxView x:Name="DimLeft" BackgroundColor="Transparent" Color="Black" Opacity="0.5" InputTransparent="True" AbsoluteLayout.LayoutBounds="0,0,0,0" />
+        <!-- Right dim layer -->
+        <BoxView x:Name="DimRight" BackgroundColor="Transparent" Color="Black" Opacity="0.5" InputTransparent="True" AbsoluteLayout.LayoutBounds="0,0,0,0" />
+
+        <!-- 2. Highlight border drawn around the current target element -->
+        <Border x:Name="HighlightBox"
+                BackgroundColor="Transparent"
+                StrokeThickness="3"
+                Stroke="#FF6B00"
+                StrokeShape="RoundRectangle 20"
+                IsVisible="False"
+                InputTransparent="True"
+                AbsoluteLayout.LayoutBounds="0,0,100,100">
+            <Border.Shadow>
+                <Shadow Brush="#FF6B00" Opacity="0.8" Radius="15" Offset="0,0" />
+            </Border.Shadow>
+        </Border>
+
+        <!-- 3. Tooltip card - positioned near the highlighted element from code-behind -->
+        <Border x:Name="TooltipCard"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 16"
+                Padding="18,14"
+                IsVisible="False"
+                AbsoluteLayout.LayoutBounds="20,300,280,160">
+            <Border.Shadow>
+                <Shadow Brush="#40000000" Opacity="0.45" Radius="16" Offset="0,4" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="6">
+
+                <!-- Step indicator -->
+                <Label x:Name="StepIndicatorLabel"
+                       Text="Step 1 of 4"
+                       FontSize="11"
+                       FontAttributes="Bold"
+                       TextColor="#FF6B00" />
+
+                <!-- Target title -->
+                <Label x:Name="TooltipTitleLabel"
+                       Text="Add Pet"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       TextColor="#1A1A1A" />
+
+                <!-- Tooltip description -->
+                <Label x:Name="TooltipBodyLabel"
+                       Text="Register your pet here."
+                       FontSize="13"
+                       TextColor="#6B7280"
+                       LineBreakMode="WordWrap" />
+
+                <!-- Action buttons row -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                    <Button x:Name="SkipButton"
+                            Grid.Column="0"
+                            Text="Skip"
+                            Clicked="OnSkipClicked"
+                            BackgroundColor="#F3F4F6"
+                            TextColor="#6B7280"
+                            FontSize="13"
+                            CornerRadius="10"
+                            HeightRequest="38" />
+                    <Button x:Name="NextButton"
+                            Grid.Column="1"
+                            Text="Next"
+                            Clicked="OnNextClicked"
+                            BackgroundColor="#FF6B00"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="13"
+                            CornerRadius="10"
+                            HeightRequest="38" />
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </AbsoluteLayout>
+
+</ContentView>

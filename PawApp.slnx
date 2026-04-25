@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PawApp.Shared/PawApp.Shared.csproj" />
+  <Project Path="PawApp/PawApp.csproj" />
+</Solution>

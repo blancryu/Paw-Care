@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.DashboardPage"
+             Title="Dashboard"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Surface}">
+
+    <!-- Root Grid allows the onboarding overlay to stack on top of page content -->
+    <Grid>
+    <ScrollView x:Name="MainScroll">
+        <!-- Adding x:Name="ScrollContentLayout" so the code-behind can inject the overlay inside the scroll space! -->
+        <Grid x:Name="ScrollContentLayout">
+            <VerticalStackLayout Spacing="0">
+
+            <!-- ═══ TOP BAR: White, clean, avatar on right ═══ -->
+            <Grid Padding="24,52,24,20" BackgroundColor="{StaticResource White}"
+                  ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="2">
+
+                <Label x:Name="WelcomeLabel"
+                       Grid.Row="0" Grid.Column="0"
+                       Text="Welcome!"
+                       FontSize="24" FontAttributes="Bold"
+                       TextColor="{StaticResource Gray900}"/>
+
+                <Label Grid.Row="1" Grid.Column="0"
+                       Text="Manage your pet stays 🐾"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray400}"/>
+
+                <!-- Avatar Circle -->
+                <Border Grid.Row="0" Grid.Column="1" Grid.RowSpan="2"
+                        BackgroundColor="{StaticResource Secondary}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28"
+                        WidthRequest="52" HeightRequest="52"
+                        VerticalOptions="Center">
+                    <Label Text="🐾" FontSize="24"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+                </Border>
+
+            </Grid>
+
+            <!-- Thin divider -->
+            <BoxView HeightRequest="1" Color="{StaticResource Gray100}" Margin="0,0,0,0"/>
+
+            <!-- ═══ STATS ROW: 3 circular icon stats ═══ -->
+            <Grid Padding="24,24,24,8" BackgroundColor="{StaticResource White}"
+                  ColumnDefinitions="*,*,*">
+
+                <!-- Pets -->
+                <VerticalStackLayout Grid.Column="0" Spacing="8" HorizontalOptions="Center">
+                    <Border BackgroundColor="{StaticResource Secondary}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 32"
+                            WidthRequest="60" HeightRequest="60"
+                            HorizontalOptions="Center">
+                        <Label Text="🐾" FontSize="28"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label x:Name="PetCountLabel" Text="0 Pets"
+                           FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="REGISTERED"
+                           FontSize="10" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray400}"
+                           CharacterSpacing="1"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Bookings -->
+                <VerticalStackLayout Grid.Column="1" Spacing="8" HorizontalOptions="Center">
+                    <Border BackgroundColor="#FFF0E0"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 32"
+                            WidthRequest="60" HeightRequest="60"
+                            HorizontalOptions="Center">
+                        <Label Text="📄" FontSize="28"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label x:Name="BookingCountLabel" Text="0 Bookings"
+                           FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="TOTAL STAYS"
+                           FontSize="10" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray400}"
+                           CharacterSpacing="1"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Active Stay -->
+                <VerticalStackLayout Grid.Column="2" Spacing="8" HorizontalOptions="Center">
+                    <Border BackgroundColor="#E8F5E9"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 32"
+                            WidthRequest="60" HeightRequest="60"
+                            HorizontalOptions="Center">
+                        <Label Text="⏱️" FontSize="28"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+                    </Border>
+                    <Label Text="Active Stay"
+                           FontSize="16" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"
+                           HorizontalOptions="Center"/>
+                    <Label Text="IN PROGRESS"
+                           FontSize="10" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray400}"
+                           CharacterSpacing="1"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- ═══ MAIN CONTENT: Padding, promo card + quick actions ═══ -->
+            <VerticalStackLayout Padding="20,20,20,32" Spacing="20"
+                                 BackgroundColor="{StaticResource Surface}">
+
+                <!-- ─── PROMO CARD: "Need pet boarding?" ─── -->
+                <Border StrokeThickness="0"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="{StaticResource Accent}" Offset="0.0"/>
+                            <GradientStop Color="{StaticResource Primary}" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Shadow>
+                        <Shadow Brush="#30FF8A00" Opacity="0.6" Radius="16" Offset="0,6"/>
+                    </Border.Shadow>
+
+                    <Grid Padding="24,22,24,22" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="6" VerticalOptions="Center">
+                            <Label Text="Need pet boarding? 🐶"
+                                   FontSize="18" FontAttributes="Bold"
+                                   TextColor="White"/>
+                            <Label Text="Book a safe and comfortable stay for your pet."
+                                   FontSize="13"
+                                   TextColor="#CCFFFFFF"
+                                   LineBreakMode="WordWrap"/>
+                            <Button Text="Book Now  →"
+                                    Clicked="OnBookStayClicked"
+                                    BackgroundColor="White"
+                                    TextColor="{StaticResource Primary}"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    CornerRadius="12"
+                                    HeightRequest="42"
+                                    HorizontalOptions="Start"
+                                    Padding="20,0"
+                                    Margin="0,8,0,0"/>
+                        </VerticalStackLayout>
+                        <Label Grid.Column="1" Text="🏠"
+                               FontSize="52"
+                               VerticalOptions="Center"
+                               Opacity="0.35"
+                               Margin="12,0,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- ─── QUICK ACTIONS HEADER ─── -->
+                <Label Text="Quick Actions"
+                       FontSize="17" FontAttributes="Bold"
+                       TextColor="{StaticResource Gray900}"
+                       Margin="0,4,0,0"/>
+
+                <!-- ─── 2x2 ACTION GRID ─── -->
+                <Grid ColumnDefinitions="*,*"
+                      RowDefinitions="*,*"
+                      ColumnSpacing="14" RowSpacing="14">
+
+                    <!-- Add Pet -->
+                    <Border x:Name="AddPetCard" Grid.Row="0" Grid.Column="0"
+                            BackgroundColor="{StaticResource White}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="16,20">
+                        <Border.Shadow>
+                            <Shadow Brush="#0D000000" Opacity="0.8" Radius="12" Offset="0,4"/>
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAddPetClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                            <Border BackgroundColor="{StaticResource Secondary}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    WidthRequest="52" HeightRequest="52"
+                                    HorizontalOptions="Center">
+                                <Label Text="🐶" FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                                <Label Text="Add Pet"
+                                       FontSize="14" FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       TextColor="{StaticResource Gray900}"/>
+                                <Label Text="Register your fur baby"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"
+                                       TextColor="{StaticResource Gray400}"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- My Pets -->
+                    <Border x:Name="MyPetsCard" Grid.Row="0" Grid.Column="1"
+                            BackgroundColor="{StaticResource White}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="16,20">
+                        <Border.Shadow>
+                            <Shadow Brush="#0D000000" Opacity="0.8" Radius="12" Offset="0,4"/>
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnMyPetsClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                            <Border BackgroundColor="#E8F5E9"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    WidthRequest="52" HeightRequest="52"
+                                    HorizontalOptions="Center">
+                                <Label Text="🐕" FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                                <Label Text="My Pets"
+                                       FontSize="14" FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       TextColor="{StaticResource Gray900}"/>
+                                <Label Text="View your pets"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"
+                                       TextColor="{StaticResource Gray400}"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Book Stay -->
+                    <Border x:Name="BookStayCard" Grid.Row="1" Grid.Column="0"
+                            BackgroundColor="{StaticResource White}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="16,20">
+                        <Border.Shadow>
+                            <Shadow Brush="#0D000000" Opacity="0.8" Radius="12" Offset="0,4"/>
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnBookStayClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                            <Border BackgroundColor="#E3F2FD"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    WidthRequest="52" HeightRequest="52"
+                                    HorizontalOptions="Center">
+                                <Label Text="🏠" FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                                <Label Text="Book Stay"
+                                       FontSize="14" FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       TextColor="{StaticResource Gray900}"/>
+                                <Label Text="Schedule boarding"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"
+                                       TextColor="{StaticResource Gray400}"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- My Bookings -->
+                    <Border x:Name="MyBookingsCard" Grid.Row="1" Grid.Column="1"
+                            BackgroundColor="{StaticResource White}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 20"
+                            Padding="16,20">
+                        <Border.Shadow>
+                            <Shadow Brush="#0D000000" Opacity="0.8" Radius="12" Offset="0,4"/>
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnViewBookingsClicked"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                            <Border BackgroundColor="#F3E5F5"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    WidthRequest="52" HeightRequest="52"
+                                    HorizontalOptions="Center">
+                                <Label Text="📄" FontSize="26"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Border>
+                            <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
+                                <Label Text="My Bookings"
+                                       FontSize="14" FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       TextColor="{StaticResource Gray900}"/>
+                                <Label Text="Track stay status"
+                                       FontSize="11"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"
+                                       TextColor="{StaticResource Gray400}"/>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- ─── EXTEND STAY (visible only when user has an ongoing stay with no pending extension) ─── -->
+                <Border x:Name="ExtendStayCard"
+                        BackgroundColor="{StaticResource White}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 20"
+                        Padding="20,18"
+                        IsVisible="False">
+                    <Border.Shadow>
+                        <Shadow Brush="#15FF8A00" Opacity="0.8" Radius="12" Offset="0,4"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnExtendStayClicked"/>
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16" VerticalOptions="Center">
+                        <!-- Icon -->
+                        <Border Grid.Column="0"
+                                BackgroundColor="#FFF3CD"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                WidthRequest="52" HeightRequest="52">
+                            <Label Text="⏳" FontSize="26"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                        <!-- Text -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Extend Stay"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray900}"/>
+                            <Label Text="Request more time for your active stay"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray400}"
+                                   LineBreakMode="TailTruncation"/>
+                        </VerticalStackLayout>
+                        <!-- Arrow -->
+                        <Label Grid.Column="2"
+                               Text="›" FontSize="24"
+                               TextColor="{StaticResource Primary}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.OngoingStaysPage"
+             Title="Ongoing Stays"
+             BackgroundColor="{StaticResource Surface}">
+
+    <Grid RowDefinitions="130,*">
+
+        <!-- Page Header -->
+        <Grid Grid.Row="0">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF9A3C" Offset="0.0"/>
+                    <GradientStop Color="#FF7A00" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Grid.Background>
+            <Ellipse WidthRequest="130" HeightRequest="130"
+                     HorizontalOptions="End" VerticalOptions="Center"
+                     Margin="0,0,-35,0" Opacity="0.15" Fill="White"/>
+            <VerticalStackLayout VerticalOptions="Center" Padding="24,0" Spacing="4">
+                <Label Text="🏠 Ongoing Stays"
+                       FontSize="26" FontAttributes="Bold" TextColor="White"/>
+                <Label Text="Monitor and control active pet stays"
+                       FontSize="13" TextColor="#DDFFFFFF"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Content Area -->
+        <Border Grid.Row="1"
+                BackgroundColor="{StaticResource Surface}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24,24,0,0"
+                Margin="0,-20,0,0">
+
+            <!-- Empty state -->
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                  Spacing="12" Padding="40"
+                                  IsVisible="{Binding IsEmpty}">
+                <Border BackgroundColor="{StaticResource Secondary}"
+                        StrokeThickness="0" StrokeShape="RoundRectangle 40"
+                        WidthRequest="80" HeightRequest="80"
+                        HorizontalOptions="Center">
+                    <Label Text="🏖️" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+                <Label Text="No active stays"
+                       FontSize="18" FontAttributes="Bold"
+                       TextColor="{StaticResource Gray700}"
+                       HorizontalOptions="Center"/>
+                <Label Text="No pets are currently checked in"
+                       FontSize="13"
+                       TextColor="{StaticResource Gray400}"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Scrollable list -->
+            <ScrollView IsVisible="{Binding HasItems}">
+                <VerticalStackLayout x:Name="StaysContainer"
+                                     Spacing="14"
+                                     Padding="20,8,20,24"
+                                     BindableLayout.ItemsSource="{Binding Stays}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="{StaticResource White}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 20"
+                                    Padding="20">
+                                <Border.Shadow>
+                                    <Shadow Brush="{AppThemeBinding Light=#12FF7A00, Dark=#35000000}" Opacity="0.6" Radius="10" Offset="0,3"/>
+                                </Border.Shadow>
+
+                                <VerticalStackLayout Spacing="14">
+
+                                    <!-- Header: Pet Name + Status -->
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Border Grid.Column="0"
+                                                BackgroundColor="{StaticResource Secondary}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 14"
+                                                WidthRequest="48" HeightRequest="48">
+                                            <Label Text="🐾" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                            <Label Text="{Binding PetName}"
+                                                   FontSize="19" FontAttributes="Bold"
+                                                   TextColor="{StaticResource Gray900}"/>
+                                            <Label Text="{Binding OwnerName, StringFormat='Owner: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource Gray500}"/>
+                                        </VerticalStackLayout>
+                                        <Border Grid.Column="2"
+                                                BackgroundColor="{Binding DisplayStatusColor}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 10"
+                                                Padding="10,5"
+                                                VerticalOptions="Start">
+                                            <Label Text="{Binding DisplayStatus}"
+                                                   FontSize="12" TextColor="White" FontAttributes="Bold"/>
+                                        </Border>
+                                    </Grid>
+
+                                    <!-- Timer Display -->
+                                    <Border BackgroundColor="#FFF8F0"
+                                            StrokeThickness="1.5"
+                                            Stroke="{StaticResource Gray200}"
+                                            StrokeShape="RoundRectangle 14"
+                                            Padding="16,14">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <VerticalStackLayout Spacing="2">
+                                                <Label Text="⏱  Remaining Time"
+                                                       FontSize="12"
+                                                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"/>
+                                                <Label Text="{Binding RemainingTimeText}"
+                                                       FontSize="36" FontAttributes="Bold"
+                                                       TextColor="{Binding TimerColor}"/>
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                                <Label Text="{Binding ActualStartTimeText, StringFormat='Start: {0}'}"
+                                                       FontSize="11"
+                                                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"
+                                                       HorizontalOptions="End"/>
+                                                <Label Text="{Binding ExpectedEndTimeText, StringFormat='End: {0}'}"
+                                                       FontSize="11"
+                                                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"
+                                                       HorizontalOptions="End"/>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Divider -->
+                                    <BoxView HeightRequest="1" Opacity="0.4"
+                                             Color="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"/>
+
+                                    <!-- Action Buttons -->
+                                    <FlexLayout Wrap="Wrap" Direction="Row" JustifyContent="Start" AlignContent="Start" AlignItems="Center">
+
+                                        <Button Text="▶  Start"
+                                                IsVisible="{Binding CanStart}"
+                                                Clicked="OnStartClicked"
+                                                TextColor="White"
+                                                HeightRequest="40"
+                                                CornerRadius="10"
+                                                Padding="16,0"
+                                                Margin="0,0,8,8"
+                                                FontSize="13" FontAttributes="Bold">
+                                            <Button.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="{StaticResource Accent}" Offset="0.0"/>
+                                <GradientStop Color="{StaticResource Primary}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                                            </Button.Background>
+                                        </Button>
+
+                                        <Button Text="⏸  Pause"
+                                                IsVisible="{Binding CanPause}"
+                                                Clicked="OnPauseClicked"
+                                                BackgroundColor="#F59E0B"
+                                                TextColor="White"
+                                                HeightRequest="40"
+                                                CornerRadius="10"
+                                                Padding="16,0"
+                                                Margin="0,0,8,8"
+                                                FontSize="13" FontAttributes="Bold"/>
+
+                                        <Button Text="▶  Resume"
+                                                IsVisible="{Binding CanResume}"
+                                                Clicked="OnResumeClicked"
+                                                BackgroundColor="{StaticResource AccentGreen}"
+                                                TextColor="White"
+                                                HeightRequest="40"
+                                                CornerRadius="10"
+                                                Padding="16,0"
+                                                Margin="0,0,8,8"
+                                                FontSize="13" FontAttributes="Bold"/>
+
+                                        <Button Text="➕  Extend"
+                                                IsVisible="{Binding CanExtend}"
+                                                Clicked="OnExtendClicked"
+                                                BackgroundColor="{StaticResource AccentBlue}"
+                                                TextColor="White"
+                                                HeightRequest="40"
+                                                CornerRadius="10"
+                                                Padding="16,0"
+                                                Margin="0,0,8,8"
+                                                FontSize="13" FontAttributes="Bold"/>
+
+                                        <Button Text="✅  Complete"
+                                                IsVisible="{Binding CanComplete}"
+                                                Clicked="OnCompleteClicked"
+                                                BackgroundColor="{StaticResource AccentGreen}"
+                                                TextColor="White"
+                                                HeightRequest="40"
+                                                CornerRadius="10"
+                                                Padding="16,0"
+                                                Margin="0,0,8,8"
+                                                FontSize="13" FontAttributes="Bold"/>
+
+                                        <Button Text="✕  Cancel"
+                                                Clicked="OnCancelClicked"
+                                                BackgroundColor="Transparent"
+                                                TextColor="{StaticResource AccentRed}"
+                                                BorderColor="{StaticResource AccentRed}"
+                                                BorderWidth="1.5"
+                                                HeightRequest="40"
+                                                CornerRadius="10"
+                                                Padding="16,0"
+                                                Margin="0,0,8,8"
+                                                FontSize="13" FontAttributes="Bold"/>
+                                    </FlexLayout>
+
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+
+</ContentPage>

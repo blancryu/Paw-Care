@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.LoginPage"
+             Title="Login"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Surface}">
+
+    <ScrollView>
+        <Grid RowDefinitions="280,*" MinimumHeightRequest="600">
+
+            <!-- Hero Section with Gradient -->
+            <Grid Grid.Row="0">
+                <Grid.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource Accent}" Offset="0.0"/>
+                        <GradientStop Color="{StaticResource Primary}" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Grid.Background>
+
+                <!-- Decorative circles -->
+                <Ellipse WidthRequest="200" HeightRequest="200"
+                         HorizontalOptions="End" VerticalOptions="Start"
+                         Margin="0,-60,-60,0" Opacity="0.15"
+                         Fill="White"/>
+                <Ellipse WidthRequest="140" HeightRequest="140"
+                         HorizontalOptions="Start" VerticalOptions="End"
+                         Margin="-40,0,0,-40" Opacity="0.12"
+                         Fill="White"/>
+
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center"
+                                     Spacing="8" Padding="24">
+                    <!-- Paw Icon -->
+                    <Border BackgroundColor="#33FFFFFF"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 24"
+                            WidthRequest="80" HeightRequest="80"
+                            HorizontalOptions="Center">
+                        <Label Text="🐾" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+
+                    <Label Text="Paws&amp;Care"
+                           FontSize="36"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Your trusted pet boarding companion"
+                           FontSize="14"
+                           TextColor="#DDFFFFFF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Form Section -->
+            <Grid Grid.Row="1" Padding="24,0,24,24">
+                <!-- White rounded card that overlaps the hero -->
+                <Border BackgroundColor="{StaticResource White}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28,28,0,0"
+                        Margin="0,-28,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="#40000000" Opacity="0.3" Radius="20" Offset="0,-4"/>
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="20" Padding="24,32,24,32">
+
+                        <Label Text="Welcome Back!"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               HorizontalOptions="Center"/>
+
+                        <Label Text="Sign in to manage your pet stays"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray400}"
+                               HorizontalOptions="Center"
+                               Margin="0,-12,0,0"/>
+
+                        <!-- Email Field -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Email Address"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray600}"/>
+                            <Border StrokeThickness="1.5"
+                                    Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 14"
+                                    BackgroundColor="{StaticResource White}"
+                                    Padding="16,0">
+                                <Entry x:Name="EmailEntry"
+                                       Placeholder="you@example.com"
+                                       PlaceholderColor="{StaticResource Gray400}"
+                                       Keyboard="Email"
+                                       HeightRequest="50"
+                                       TextColor="{StaticResource Gray900}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password Field -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Password"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray600}"/>
+                            <Border StrokeThickness="1.5"
+                                    Stroke="{StaticResource Gray200}"
+                                    StrokeShape="RoundRectangle 14"
+                                    BackgroundColor="{StaticResource White}"
+                                    Padding="16,0">
+                                <Entry x:Name="PasswordEntry"
+                                       Placeholder="Enter your password"
+                                       PlaceholderColor="{StaticResource Gray400}"
+                                       IsPassword="True"
+                                       HeightRequest="50"
+                                       TextColor="{StaticResource Gray900}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Forgot Password Link -->
+                        <Button Text="Forgot Password?"
+                                Clicked="OnForgotPasswordClicked"
+                                BackgroundColor="Transparent"
+                                TextColor="{StaticResource Gray500}"
+                                FontSize="13"
+                                Padding="0"
+                                HorizontalOptions="End"
+                                HeightRequest="30"
+                                Margin="0,-10,0,0"/>
+
+                        <!-- Login Button -->
+                        <Button Text="Sign In"
+                                Clicked="OnLoginClicked"
+                                HeightRequest="54"
+                                CornerRadius="14"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                Margin="0,8,0,0"
+                                BackgroundColor="{StaticResource Primary}"/>
+
+                        <!-- Register Link -->
+                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="4">
+                            <Label Text="Don't have an account?"
+                                   FontSize="14"
+                                   TextColor="{StaticResource Gray500}"
+                                   VerticalOptions="Center"/>
+                            <Button Text="Register"
+                                    Clicked="OnGoToRegisterClicked"
+                                    BackgroundColor="Transparent"
+                                    TextColor="{StaticResource Primary}"
+                                    FontAttributes="Bold"
+                                    FontSize="14"
+                                    Padding="4,0"
+                                    HeightRequest="36"/>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

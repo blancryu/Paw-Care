@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Views.OvertimeNoticePopup"
+             BackgroundColor="Transparent">
+
+    <Grid BackgroundColor="Transparent">
+        <!-- Full-screen dim layer -->
+        <BoxView BackgroundColor="Transparent" Color="Black" Opacity="0.5" />
+
+        <!-- Popup card -->
+        <Border BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                WidthRequest="320"
+                Padding="24,32">
+            <Border.Shadow>
+                <Shadow Brush="#40000000" Opacity="0.5" Radius="24" Offset="0,8" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="16" HorizontalOptions="Center">
+                
+                <!-- Icon -->
+                <Border BackgroundColor="#FFF7ED"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28"
+                        WidthRequest="56" HeightRequest="56"
+                        HorizontalOptions="Center">
+                    <Label Text="⚠️" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                </Border>
+
+                <!-- Title -->
+                <Label Text="Important Reminder"
+                       FontSize="20" FontAttributes="Bold"
+                       TextColor="#1A1A1A"
+                       HorizontalOptions="Center" />
+
+                <!-- Message -->
+                <Label Text="If your scheduled time has ended and you are not yet present, you will be contacted. After 3 unanswered calls, overtime will start automatically."
+                       FontSize="13"
+                       TextColor="#4B5563"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap" />
+
+                <!-- Action Button -->
+                <Button Text="Got it, thanks!"
+                        Clicked="OnGotItClicked"
+                        BackgroundColor="#FF6B00"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        CornerRadius="14"
+                        HeightRequest="48"
+                        Margin="0,12,0,0"
+                        HorizontalOptions="Fill" />
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+
+</ContentView>

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.AddPetPage"
+             Title="Add Pet"
+             BackgroundColor="{StaticResource Surface}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- ═══ CLEAN WHITE HEADER ═══ -->
+            <Grid Padding="24,52,24,20"
+                  BackgroundColor="{StaticResource White}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Add a Pet 🐾"
+                           FontSize="24" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"/>
+                    <Label Text="Register your fur baby"
+                           FontSize="13"
+                           TextColor="{StaticResource Gray400}"/>
+                </VerticalStackLayout>
+            </Grid>
+            <BoxView HeightRequest="1" Color="{StaticResource Gray100}"/>
+
+            <!-- ═══ FORM CARD ═══ -->
+            <VerticalStackLayout Padding="20,20,20,40" Spacing="14"
+                                 BackgroundColor="{StaticResource Surface}">
+
+                <!-- Pet Name -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Pet Name *"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="16,0">
+                        <Entry x:Name="PetNameEntry"
+                               Placeholder="e.g. Buddy"
+                               PlaceholderColor="{StaticResource Gray300}"
+                               HeightRequest="52"
+                               TextColor="{StaticResource Gray900}"
+                               BackgroundColor="Transparent"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Pet Type -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Pet Type *"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="12,0">
+                        <Picker x:Name="PetTypePicker"
+                                Title="Select Type"
+                                TitleColor="{StaticResource Gray300}"
+                                TextColor="{StaticResource Gray900}">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Dog</x:String>
+                                    <x:String>Cat</x:String>
+                                    <x:String>Bird</x:String>
+                                    <x:String>Rabbit</x:String>
+                                    <x:String>Hamster</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Breed -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Breed"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="16,0">
+                        <Entry x:Name="BreedEntry"
+                               Placeholder="e.g. Golden Retriever (optional)"
+                               PlaceholderColor="{StaticResource Gray300}"
+                               HeightRequest="52"
+                               TextColor="{StaticResource Gray900}"
+                               BackgroundColor="Transparent"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Age + Sex Row -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="6">
+                        <Label Text="Age (years) *"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray600}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 14"
+                                BackgroundColor="{StaticResource White}"
+                                Padding="16,0">
+                            <Entry x:Name="AgeEntry"
+                                   Placeholder="e.g. 3"
+                                   Keyboard="Numeric"
+                                   HeightRequest="52"
+                                   PlaceholderColor="{StaticResource Gray300}"
+                                   TextColor="{StaticResource Gray900}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Sex *"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray600}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 14"
+                                BackgroundColor="{StaticResource White}"
+                                Padding="8,0">
+                            <Picker x:Name="SexPicker"
+                                    Title="Sex"
+                                    TitleColor="{StaticResource Gray300}"
+                                    TextColor="{StaticResource Gray900}">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Male</x:String>
+                                        <x:String>Female</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Size + Vaccinated Row -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="6">
+                        <Label Text="Size *"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray600}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 14"
+                                BackgroundColor="{StaticResource White}"
+                                Padding="8,0">
+                            <Picker x:Name="SizePicker"
+                                    Title="Size"
+                                    TitleColor="{StaticResource Gray300}"
+                                    TextColor="{StaticResource Gray900}">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Small</x:String>
+                                        <x:String>Medium</x:String>
+                                        <x:String>Large</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                        <Label Text="Vaccinated? *"
+                               FontSize="13" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray600}"/>
+                        <Border StrokeThickness="1"
+                                Stroke="{StaticResource Gray200}"
+                                StrokeShape="RoundRectangle 14"
+                                BackgroundColor="{StaticResource White}"
+                                Padding="8,0">
+                            <Picker x:Name="VaccinatedPicker"
+                                    Title="Yes/No"
+                                    TitleColor="{StaticResource Gray300}"
+                                    TextColor="{StaticResource Gray900}">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Yes</x:String>
+                                        <x:String>No</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- Notes -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Special Care Notes"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="16,8">
+                        <Editor x:Name="NotesEditor"
+                                Placeholder="Any dietary restrictions, medications, or special instructions..."
+                                PlaceholderColor="{StaticResource Gray300}"
+                                HeightRequest="90"
+                                TextColor="{StaticResource Gray900}"
+                                BackgroundColor="Transparent"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Submit Button -->
+                <Button Text="Add Pet"
+                        Clicked="OnAddPetClicked"
+                        HeightRequest="54"
+                        CornerRadius="16"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        BackgroundColor="{StaticResource Primary}"
+                        Margin="0,8,0,0"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

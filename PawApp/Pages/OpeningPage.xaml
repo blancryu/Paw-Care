@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.OpeningPage"
+             Title="Welcome"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Surface}">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Main Content -->
+        <VerticalStackLayout Grid.Row="0"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="32"
+                             Padding="32">
+
+            <!-- Logo Circle -->
+            <Border BackgroundColor="{StaticResource Primary}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 80"
+                    WidthRequest="160"
+                    HeightRequest="160"
+                    HorizontalOptions="Center">
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource Primary}" Opacity="0.3" Radius="30" Offset="0,10"/>
+                </Border.Shadow>
+                <Label Text="🐾"
+                       FontSize="72"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <!-- Title -->
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Label Text="Paws&amp;Care"
+                       FontSize="42"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Gray900}"
+                       HorizontalOptions="Center"/>
+                <Label Text="Book a safe and comfortable stay for your pets."
+                       FontSize="16"
+                       TextColor="{StaticResource Gray500}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap"
+                       MaximumWidthRequest="280"/>
+            </VerticalStackLayout>
+
+            <!-- Feature Highlights -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="16" RowSpacing="16">
+                <Border Grid.Row="0" Grid.Column="0"
+                        BackgroundColor="{StaticResource White}"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="🏠" FontSize="24" HorizontalOptions="Center"/>
+                        <Label Text="Safe Boarding" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Gray700}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="0" Grid.Column="1"
+                        BackgroundColor="{StaticResource White}"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="⏱️" FontSize="24" HorizontalOptions="Center"/>
+                        <Label Text="Real-time Tracking" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Gray700}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0"
+                        BackgroundColor="{StaticResource White}"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="🐕" FontSize="24" HorizontalOptions="Center"/>
+                        <Label Text="Pet Profiles" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Gray700}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1"
+                        BackgroundColor="{StaticResource White}"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray200}"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="📱" FontSize="24" HorizontalOptions="Center"/>
+                        <Label Text="Easy Booking" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Gray700}" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+        </VerticalStackLayout>
+
+        <!-- Bottom Button Area -->
+        <VerticalStackLayout Grid.Row="1"
+                             Padding="32,24"
+                             Spacing="16">
+            <Button Text="Get Started"
+                    Clicked="OnGetStartedClicked"
+                    HeightRequest="56"
+                    CornerRadius="16"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    BackgroundColor="{StaticResource Primary}">
+                <Button.Shadow>
+                    <Shadow Brush="{StaticResource Primary}" Opacity="0.3" Radius="15" Offset="0,5"/>
+                </Button.Shadow>
+            </Button>
+
+            <Label Text="© 2025 PawApp - Pet Boarding System"
+                   FontSize="12"
+                   TextColor="{StaticResource Gray400}"
+                   HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>

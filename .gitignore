@@ -1,0 +1,32 @@
+# Visual Studio and IDE files
+.vs/
+.windsurf/
+*.user
+
+# Build output
+bin/
+obj/
+
+# Test files (not part of the main app)
+TestApp/
+test.cs
+
+# Sensitive config - DO NOT UPLOAD
+PawApp/appsettings.json
+
+# APK/publish output
+publish/
+*.apk
+*.aab
+
+# Keystore files (keep these safe and private)
+*.keystore
+*.jks
+
+# NuGet
+*.nupkg
+.nuget/
+
+# OS files
+.DS_Store
+Thumbs.db

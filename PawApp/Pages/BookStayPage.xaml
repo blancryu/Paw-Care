@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PawApp.Pages.BookStayPage"
+             Title="Book a Stay"
+             BackgroundColor="{StaticResource Surface}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- ═══ CLEAN WHITE HEADER ═══ -->
+            <Grid Padding="24,52,24,20"
+                  BackgroundColor="{StaticResource White}">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="Book a Stay 🏠"
+                           FontSize="24" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray900}"/>
+                    <Label Text="Schedule boarding for your pet"
+                           FontSize="13"
+                           TextColor="{StaticResource Gray400}"/>
+                </VerticalStackLayout>
+            </Grid>
+            <BoxView HeightRequest="1" Color="{StaticResource Gray100}"/>
+
+            <!-- ═══ FORM FIELDS ═══ -->
+            <VerticalStackLayout Padding="20,20,20,40" Spacing="14"
+                                 BackgroundColor="{StaticResource Surface}">
+
+                <!-- Select Pet -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Select Pet *"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="12,0">
+                        <Picker x:Name="PetPicker"
+                                Title="Choose a pet"
+                                TitleColor="{StaticResource Gray300}"
+                                TextColor="{StaticResource Gray900}"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Start Date -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Start Date *"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="16,4">
+                        <DatePicker x:Name="StartDatePicker"
+                                    TextColor="{StaticResource Gray900}"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Drop-off Time -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Drop-off Time (optional)"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="16,4">
+                        <TimePicker x:Name="DropOffTimePicker"
+                                    TextColor="{StaticResource Gray900}"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Duration -->
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Number of Hours *"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="{StaticResource Gray600}"/>
+                    <Border StrokeThickness="1"
+                            Stroke="{StaticResource Gray200}"
+                            StrokeShape="RoundRectangle 14"
+                            BackgroundColor="{StaticResource White}"
+                            Padding="16,0">
+                        <Entry x:Name="HoursEntry"
+                               Placeholder="e.g. 4"
+                               Keyboard="Numeric"
+                               TextChanged="OnHoursChanged"
+                               HeightRequest="52"
+                               PlaceholderColor="{StaticResource Gray300}"
+                               TextColor="{StaticResource Gray900}"
+                               BackgroundColor="Transparent"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Cost Summary Card -->
+                <Border BackgroundColor="{StaticResource White}"
+                        StrokeThickness="1.5"
+                        Stroke="{StaticResource Primary}"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="18,16"
+                        Margin="0,4,0,0">
+                    <Border.Shadow>
+                        <Shadow Brush="#15FF8A00" Opacity="0.8" Radius="10" Offset="0,3"/>
+                    </Border.Shadow>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" RowSpacing="10">
+
+                        <!-- Icon + Label -->
+                        <Label Grid.Row="0" Grid.Column="0"
+                               Text="💰" FontSize="20"
+                               VerticalOptions="Center"/>
+                        <Label Grid.Row="0" Grid.Column="1"
+                               Text="Cost Summary"
+                               FontSize="15" FontAttributes="Bold"
+                               TextColor="{StaticResource Gray800}"
+                               VerticalOptions="Center"
+                               Margin="8,0,0,0"/>
+
+                        <!-- Rate -->
+                        <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                               Text="Rate: ₱50.00 / hour"
+                               FontSize="13"
+                               TextColor="{StaticResource Gray500}"
+                               Margin="0,0,0,0"/>
+
+                        <!-- Total -->
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="2"
+                                             HorizontalOptions="End"
+                                             Spacing="0">
+                            <Label Text="TOTAL"
+                                   FontSize="10" FontAttributes="Bold"
+                                   TextColor="{StaticResource Gray400}"
+                                   HorizontalOptions="End"
+                                   CharacterSpacing="0.8"/>
+                            <Label x:Name="TotalCostLabel"
+                                   Text="₱0.00"
+                                   FontSize="22" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"
+                                   HorizontalOptions="End"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+                </Border>
+
+                <!-- Confirm Button -->
+                <Button Text="✓   Confirm Booking"
+                        Clicked="OnConfirmClicked"
+                        HeightRequest="54"
+                        CornerRadius="16"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        BackgroundColor="{StaticResource Primary}"
+                        Margin="0,8,0,0"/>
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
